@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../base
+
+images:
+  - name: redis_db
+    newName: redis
+    newTag: prod-7.4.2
+  - name: catalog-svc
+    newName: culak/catalog-svc
+    newTag: prod-v1.0
+  - name: product-admin-svc
+    newName: culak/product-admin-svc
+    newTag: prod-v1.0
+  - name: shop-front-svc
+    newName: culak/shop-front-svc
+    newTag: prod-v1.0
+
+replicas:
+  - name: shop-front-depl
+    count: 5
+  - name: catalog-depl
+    count: 5
+
+generatorOptions:
+  disableNameSuffixHash: true

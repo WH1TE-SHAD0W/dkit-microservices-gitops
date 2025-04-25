@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-db-depl
+  labels:
+    app: catalog-db-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog-db-depl
+  template:
+    metadata:
+      name: catalog-db-depl
+      labels:
+        app: catalog-db-depl
+    spec:
+      volumes:
+        - name: catalog-db-pv
+          persistentVolumeClaim:
+            claimName: catalog-db-pvc
+      containers:
+        - name: catalog-db-depl
+          image: redis_db
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 6379
+              protocol: TCP
+          volumeMounts:
+            - mountPath: "/data"
+              name: catalog-db-pv
+      restartPolicy: Always
+      

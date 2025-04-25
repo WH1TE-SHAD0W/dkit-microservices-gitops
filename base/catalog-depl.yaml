@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-depl
+  labels:
+    app: catalog-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog-depl
+  template:
+    metadata:
+      name: catalog-depl
+      labels:
+        app: catalog-depl
+    spec:
+      containers:
+        - name: catalog-depl
+          env:
+          - name: REDIS_HOST
+            value: catalog-db-svc
+          image: catalog-svc
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+      restartPolicy: Always
+      

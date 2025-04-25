@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-front-depl
+  labels:
+    app: shop-front-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shop-front-depl
+  template:
+    metadata:
+      name: shop-front-depl
+      labels:
+        app: shop-front-depl
+    spec:
+      containers:
+        - name: shop-front-depl
+          image: shop-front-svc
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+      restartPolicy: Always
+      

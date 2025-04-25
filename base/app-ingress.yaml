@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+  labels:
+    app: app-ingress
+spec:
+  rules:
+    - host: localhost
+      http:
+        paths:
+          - path: /get-catalog
+            pathType: Prefix
+            backend:
+              service:
+                name: shop-front
+                port:
+                  number: 5000
+          - path: /add-product-page
+            pathType: Prefix
+            backend:
+              service:
+                name: product-admin-svc
+                port:
+                  number: 5000
+

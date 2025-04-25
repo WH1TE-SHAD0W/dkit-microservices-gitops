@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-admin-depl
+  labels:
+    app: product-admin-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: product-admin-depl
+  template:
+    metadata:
+      name: product-admin-depl
+      labels:
+        app: product-admin-depl
+    spec:
+      containers:
+        - name: product-admin-depl
+          image: product-admin-svc
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+      restartPolicy: Always
+      
