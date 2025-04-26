@@ -7,16 +7,16 @@ resources:
 images:
   - name: redis_db
     newName: redis
-    newTag: dev-7.4.2
+    newTag: 7.4.2
   - name: catalog-svc
     newName: culak/catalog-svc
-    newTag: dev-v1.0
+    newTag: dev-v1.0.8
   - name: product-admin-svc
     newName: culak/product-admin-svc
-    newTag: dev-v1.0
+    newTag: dev-v1.0.8
   - name: shop-front-svc
     newName: culak/shop-front-svc
-    newTag: dev-v1.0
+    newTag: dev-v1.0.8
 
 replicas:
   - name: shop-front-depl
