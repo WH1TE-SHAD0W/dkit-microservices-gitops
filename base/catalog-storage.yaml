@@ -3,7 +3,7 @@ kind: PersistentVolume
 metadata:
   name: catalog-db-pv
 spec:
-  storageClassName: manual
+  storageClassName: standard
   capacity:
     storage: 100Mi
   volumeMode: Filesystem
@@ -18,7 +18,7 @@ kind: PersistentVolumeClaim
 metadata :
   name: catalog-db-pvc
 spec:
-  storageClassName: manual
+  storageClassName: standard
   resources :
     requests :
       storage: 100Mi
