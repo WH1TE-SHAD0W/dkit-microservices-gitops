@@ -7,7 +7,7 @@ resources:
 images:
   - name: redis_db
     newName: redis
-    newTag: 7.4.2
+    newTag: 7.4.3
   - name: catalog-svc
     newName: culak/catalog-svc
     newTag: dev-v1.0.8
