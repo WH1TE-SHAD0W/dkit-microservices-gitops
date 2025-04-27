@@ -10,13 +10,13 @@ images:
     newTag: 7.4.3
   - name: catalog-svc
     newName: culak/catalog-svc
-    newTag: dev-v1.0.21
+    newTag: dev-v1.0.22
   - name: product-admin-svc
     newName: culak/product-admin-svc
-    newTag: dev-v1.0.21
+    newTag: dev-v1.0.22
   - name: shop-front-svc
     newName: culak/shop-front-svc
-    newTag: dev-v1.0.21
+    newTag: dev-v1.0.22
 
 replicas:
   - name: shop-front-depl
